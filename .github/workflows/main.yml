@@ -4,7 +4,6 @@ jobs:
   construir:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -12,12 +11,67 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
-      - name: Extrair e compilar
+      - name: Criar projeto
         run: |
-          unzip -o ./*.zip -d projeto
-          cd "$(dirname "$(find projeto -name settings.gradle | head -n 1)")"
-          gradle assembleDebug
+          base64 -d <<'FIM' | tar -xzf -
+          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
+          FIM
+      - name: Compilar
+        run: gradle assembleDebug
       - uses: actions/upload-artifact@v4
         with:
           name: NavegadorPC
-          path: projeto/**/app-debug.apk
+          path: app/build/outputs/apk/debug/app-debug.apk
